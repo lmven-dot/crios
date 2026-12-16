@@ -1,0 +1,21 @@
+.flex-center() { display: flex; align-items: center; justify-content: center; }
+.flex-between() { display: flex; align-items: center; justify-content: space-between; }
+.flex-column() { display: flex; flex-direction: column; }
+.container(@width) { width: 100%; max-width: @width; margin-inline: auto; }
+.heading-base(@size) { font-size: @size; font-weight: @weight-regular; letter-spacing: @tracking; }
+.section-heading() { .heading-base(@font-size-h2); }
+.focus-ring() { outline: auto; }
+.button-base() {
+  .flex-center();
+  width: @button-width;
+  max-width: 100%;
+  min-height: @button-min-height;
+  font-size: @font-size-button;
+  font-weight: @weight-bold;
+  letter-spacing: @tracking;
+  color: @color-primary;
+  background: @color-white;
+  &:hover { text-decoration: underline; }
+  &:focus-visible { .focus-ring(); }
+  &:active { color: @color-heading; }
+}

@@ -1,0 +1,111 @@
+.responsive-common(@heading; @intro; @leading; @side; @section; @gap; @inner; @logo; @icon) {
+   .hero h1, .features h2, .about__content h2, .app-showcase__content h2, .testimonial__content h2, .footer__content h2 { font-size: @heading; overflow-wrap: anywhere; }
+  h3 { font-size: @font-size-h3; overflow-wrap: anywhere; }
+  .hero__description, .features__intro, .footer__intro {
+    font-size: @intro;
+    line-height: normal;
+  }
+  .features__description, .about__content p, .app-showcase__content p,
+  .testimonial__content blockquote, .testimonial__author, .testimonial__role {
+    font-size: @font-size-body;
+    line-height: @leading;
+    overflow-wrap: anywhere;
+  }
+  .button { width: @button-width; max-width: 100%; min-height: @button-min-height; }
+  .header { min-height: (@logo * @header-visible-height / @header-logo-width); }
+  .header__inner { padding-inline: @side; }
+  .header__logo {
+    flex: 0 1 @logo;
+    width: @logo;
+    min-height: (@logo * @header-visible-height / @header-logo-width);
+    padding-top: (@header-brand-top * @logo / @header-logo-width);
+  }
+  .header__logo::before {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 417 / 416; // PSD layer 2.
+    // Use the scaled PSD offset rather than a content-relative percentage.
+    top: (@header-logo-offset * @logo / @header-logo-width);
+  }
+  .header__brand { font-size: (@font-size-logo * @logo / @header-logo-width); }
+  .header__caption { font-size: (@font-size-logo-caption * @logo / @header-logo-width); overflow-wrap: anywhere; }
+  .header__menu, .header__search {
+    width: @icon;
+    min-height: @icon;
+    margin-top: (@header-top * @icon / @icon-button-size);
+  }
+  .hero__content, .footer { padding-top: @section; }
+  .hero__content, .footer__content { padding-inline: @side; }
+  .hero__description, .features > h2, .footer__content h2 { margin-top: @gap; }
+  .hero .button, .features .button, .footer .button { margin-top: @inner; }
+  .hero__image, .footer__image { width: 100%; height: auto; object-fit: contain; }
+  .features { padding: @section @side; margin-top: 0; }
+  .features__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    gap: @gap;
+    margin-top: @inner;
+    padding: 0;
+  }
+  .features__list > .features__item {
+    flex: 0 1 calc((100% - @gap) / 2);
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .features__title, .features__description { margin-top: @gap; }
+  .about__item .about__content { padding: @inner; }
+  .about__content p, .app-showcase__content p { margin-top: @gap; margin-left: 0; }
+  .app-showcase { padding: @section @side; gap: @section; }
+  .app-showcase__item, .app-showcase__item--reverse { padding: 0; gap: @inner; }
+  .app-showcase__image { flex: 0 1 50%; width: 50%; max-width: 449px; min-width: 0; height: auto; }
+  .app-showcase__item .app-showcase__content { flex: 1 1 0; min-width: 0; margin: 0; }
+  .testimonial { padding: @section @side; gap: @inner; }
+  .testimonial__image { flex: 0 1 50%; width: 50%; min-width: 0; margin: 0; }
+  .testimonial__content { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; }
+  .testimonial__content blockquote, .testimonial__author, .testimonial__role { margin: @gap 0 0; }
+  .footer__intro, .footer .button { margin-inline: 0; }
+  .footer__image { margin-bottom: 0; }
+}
+
+@media (max-width: @bp-desktop) {
+  .responsive-common(@r-heading-d; @r-intro-d; @r-leading-d; @r-side-d; @r-section-d; @r-gap-d; @r-inner-d; @r-logo-d; @r-icon-d);
+  // Percentage margins scale relative to the containing block width.
+  .hero__image { margin-top: -8.55%; }
+  .footer__image { margin-top: -8.35%; }
+  // PSD snowflake sizes and coordinates scaled by canvas width.
+  // Keep decoration within the horizontal viewport to avoid overflow.
+  .app-showcase::before { width: 33.7%; height: auto; aspect-ratio: 1; left: 2.3%; top: 0; }
+  .app-showcase::after { background-size: contain; width: 39.4%; height: auto; aspect-ratio: 1; right: 0; bottom: 0; clip-path: none; }
+  .testimonial::before { width: 33.7%; height: auto; aspect-ratio: 1; left: 13.65%; top: 0; }
+}
+@media (max-width: @bp-tablet) {
+  .responsive-common(@r-heading-t; @r-intro-t; @r-leading-t; @r-side-t; @r-section-t; @r-gap-t; @r-inner-t; @r-logo-t; @r-icon-t);
+  .hero__image { margin-top: -8.55%; }
+  .footer__image { margin-top: -8.35%; }
+  .about__item, .about__item--reverse, .app-showcase__item, .app-showcase__item--reverse, .testimonial {
+    flex-direction: column;
+    align-items: center;
+  }
+  .about__item .about__image, .about__item .about__content {
+    flex: 0 1 auto; width: 100%; max-width: 100%; margin: 0;
+  }
+  .app-showcase__item .app-showcase__content, .testimonial__content {
+    flex: 0 1 auto; width: 100%; align-items: center; text-align: center;
+  }
+  .app-showcase__image { flex: 0 1 auto; width: 100%; max-width: 449px; }
+  .testimonial__image { flex: 0 1 auto; width: 100%; max-width: 1192px; align-self: center; }
+}
+@media (max-width: @bp-mobile) {
+  .responsive-common(@r-heading-m; @r-intro-m; @r-leading-m; @r-side-m; @r-section-m; @r-gap-m; @r-inner-m; @r-logo-m; @r-icon-m);
+  .app-showcase__item .app-showcase__content, .testimonial__content { flex: 0 1 auto; }
+  .app-showcase__image, .testimonial__image { flex: 0 1 auto; width: 100%; }
+  .features__list { flex-direction: column; align-items: center; }
+  .features__list > .features__item { flex: 0 1 auto; width: 100%; }
+  .hero__image, .footer__image { margin-top: 0; }
+  .app-showcase::before, .app-showcase::after, .testimonial::before { display: none; }
+}

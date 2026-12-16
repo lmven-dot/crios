@@ -1,0 +1,127 @@
+.header {
+  min-height: @header-visible-height;
+  background: @color-white;
+}
+
+.header__inner {
+  .container(@header-inner-width);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header__menu,
+.header__search {
+  .flex-center();
+  flex: 0 0 auto;
+  width: @icon-button-size;
+  min-height: @icon-button-size;
+  margin-top: @header-top;
+  border-radius: 50%; // PSD circular layers 5, 7.
+  background: @color-white;
+  box-shadow: @header-shadow-icon;
+}
+
+.header__logo {
+  .flex-column();
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  width: @header-logo-width;
+  min-width: 0;
+  min-height: @header-visible-height;
+  // Text ink coordinates are not CSS line-box coordinates.
+  // Provisional placement until Montserrat is available for measurement.
+  padding-top: @header-brand-top;
+  text-align: center;
+
+  &::before {
+    content: '';
+    position: absolute; // Decorative layer only.
+    z-index: -1;
+    top: @header-logo-offset;
+    left: 50%;
+    transform: translateX(-50%);
+    width: @header-logo-width;
+    height: @header-logo-height; // Fixed decorative shape, not content.
+    border-radius: 50%;
+    background: @color-white;
+    box-shadow: @header-shadow-logo;
+  }
+}
+
+.header__brand {
+  .heading-base(@font-size-logo);
+  color: @color-primary;
+  line-height: 1; // Provisional line box, not a PSD measurement.
+}
+
+.header__caption {
+  font-size: @font-size-logo-caption;
+  font-weight: @weight-bold;
+  letter-spacing: @tracking;
+  color: @color-text-light;
+  line-height: normal;
+}
+
+// 02. Hero
+.hero { .flex-column(); align-items: center; width: 100%; background: @color-white; text-align: center; }
+.hero__content { .flex-column(); align-items: center; width: 100%; padding-top: @hero-top; z-index: 1; }
+.hero h1 { .heading-base(@font-size-h1); color: @color-heading; line-height: normal; }
+.hero__description { margin-top: @hero-title-gap; font-size: @font-size-intro; font-weight: @weight-regular; letter-spacing: @tracking; line-height: normal; color: @color-text-light; }
+.hero .button { .button-base(); margin-top: @hero-button-gap; border-radius: @button-radius; text-align: center; }
+.hero__image { width: 100%; max-width: @page-max-width; height: auto; object-fit: contain; margin-top: -@r-hero-overlap; }
+// 03. Features
+.features { .flex-column(); align-items: center; width: 100%; margin-top: -@features-overlap; position: relative; background: transparent; padding-bottom: @features-bottom; text-align: center; }
+.features__intro { font-size: @font-size-intro; font-weight: @weight-regular; letter-spacing: @tracking; line-height: normal; color: @color-text-light; }
+.features h2 { .section-heading(); margin-top: @features-heading-gap; color: @color-heading; line-height: normal; }
+.features__list { .container(@features-list-width); display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: @features-list-gap; }
+.features__item { .flex-column(); align-items: center; flex: 0 1 @features-card-width; min-width: 0; max-width: 100%; &:not(:first-child) { margin-left: @features-card-gap; } &:last-child { margin-left: @features-last-gap; } }
+.features__icon { max-width: 100%; height: auto; object-fit: contain; }
+.features__item:nth-child(1) .features__icon { margin-top: 1px; } // 48-47
+.features__item:nth-child(3) .features__icon { margin-top: 2px; } // 48-46
+.features__item:nth-child(4) .features__icon { margin-top: 1px; } // 48-47
+.features__title { .heading-base(@font-size-h3); margin-top: @features-title-gap; color: @color-heading; line-height: normal; }
+.features__description { max-width: @features-description-width; margin-top: @features-description-gap; font-size: @font-size-small; font-weight: @weight-regular; letter-spacing: @tracking; line-height: @leading-small; color: @color-text; }
+.features .button { .button-base(); margin-top: @features-button-gap; border-radius: @button-radius; text-align: center; }
+// 04. About
+.about { .flex-column(); width: 100%; background: @color-background; }
+.about__item { display: flex; flex-direction: row; align-items: stretch; width: 100%; &--reverse { flex-direction: row-reverse; } }
+.about__image { display: block; flex: 0 0 @about-left; width: @about-left; max-width: 100%; min-width: 0; height: auto; object-fit: cover; }
+.about__content { .flex-column(); justify-content: center; align-items: flex-start; flex: 0 0 @about-right; min-width: 0; padding-left: @about-first-offset; background: @color-background; text-align: left;
+ h2 { .section-heading(); color: @color-heading; line-height: normal; }
+ p { max-width: @text-width; margin-top: @text-gap; margin-left: @text-offset; font-size: @font-size-body; font-weight: @weight-regular; letter-spacing: @tracking; line-height: @leading-body; color: @color-text; }
+}
+.about__item--reverse { .about__image { flex-basis: @about-right; width: @about-right; } .about__content { flex-basis: @about-left; padding-left: @about-second-offset; } }
+// 05. App Showcase
+.app-showcase { .flex-column(); width: 100%; padding-block: @app-section-space; gap: @app-row-gap; position: relative; isolation: isolate; background: @color-white;
+ &::before { content: ''; position: absolute; z-index: -1; top: -89px; left: 46px; width: 674px; height: 674px; background: url('../images/decor/snowflake-01.png') center / contain no-repeat; pointer-events: none; } // PSD layer 43
+ &::after { content: ''; position: absolute; z-index: -1; right: 0; bottom: -190px; width: 672px; height: 788px; background: url('../images/decor/snowflake-02.png') left center / 788px 788px no-repeat; pointer-events: none; } // layer 47: 788-116; crop without overflow
+}
+.app-showcase__item { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; width: 100%; padding-left: @app-first-offset; }
+.app-showcase__image { flex: 0 1 @app-image-width; width: @app-image-width; max-width: 100%; min-width: 0; height: auto; object-fit: contain; }
+.app-showcase__content { .flex-column(); align-items: flex-start; flex: 0 1 @app-content-width; max-width: @app-content-width; min-width: 0; margin-left: @app-first-gap; margin-bottom: @app-first-shift; text-align: left;
+ h2 { .section-heading(); color: @color-primary; line-height: normal; }
+ p { max-width: @text-width; margin-top: @text-gap; margin-left: @text-offset; font-size: @font-size-body; font-weight: @weight-regular; letter-spacing: @tracking; line-height: @leading-body; color: @color-text; }
+}
+.app-showcase__item--reverse { flex-direction: row-reverse; padding-left: 0; padding-right: @app-second-offset; .app-showcase__content { margin-left: 0; margin-right: @app-second-gap; margin-bottom: @app-second-shift; } }
+// 06. Testimonial
+.testimonial { display: flex; flex-direction: row; align-items: flex-end; width: 100%; background: @color-background; position: relative; isolation: isolate;
+ &::before { content: ''; position: absolute; z-index: -1; left: 273px; top: 69px; width: 674px; height: 674px; background: url('../images/decor/snowflake-03.png') center / contain no-repeat; pointer-events: none; } // PSD layer 52
+}
+.testimonial__image { display: block; flex: 0 0 @testimonial-image-ratio; width: @testimonial-image-ratio; max-width: @testimonial-image-width; min-width: 0; height: auto; object-fit: contain; margin-left: @testimonial-image-left; margin-top: -165px; align-self: flex-end; } // 5086-4921
+.testimonial__content { .flex-column(); align-items: flex-start; flex: 0 1 @testimonial-content-width; max-width: @testimonial-content-width; min-width: 0; margin-left: -@testimonial-overlap; padding-top: @testimonial-top; padding-bottom: @testimonial-bottom; z-index: 1; text-align: left;
+ h2 { .section-heading(); color: @color-accent; line-height: normal; }
+ blockquote { max-width: @text-width; margin-top: @text-gap; margin-left: @testimonial-offset; font-size: @font-size-body; font-weight: @weight-regular; letter-spacing: @tracking; line-height: @leading-body; color: @color-text; }
+}
+.testimonial__author { margin-top: @testimonial-author-gap; margin-left: @testimonial-offset; font-size: @font-size-body; font-weight: @weight-regular; letter-spacing: @tracking; line-height: normal; color: @color-heading; }
+.testimonial__role { margin-top: @testimonial-role-gap; margin-left: @testimonial-offset; font-size: @font-size-body; font-weight: @weight-regular; letter-spacing: @tracking; line-height: normal; color: @color-text-light; }
+// 07. Footer
+.footer { .flex-column(); align-items: center; width: 100%; padding-top: @footer-top; background: @color-white; overflow: hidden; isolation: isolate; }
+.footer__content { .flex-column(); align-items: center; width: 100%; text-align: center; z-index: 1; h2 { .section-heading(); margin-top: @footer-heading-gap; color: @color-heading; line-height: normal; } }
+.footer__intro { font-size: @font-size-intro; font-weight: @weight-regular; letter-spacing: @tracking; line-height: normal; color: @color-text-light; margin-right: @footer-intro-shift; }
+.footer .button { .button-base(); margin-top: @footer-button-gap; margin-left: @footer-button-shift; border-radius: @button-radius; text-align: center; }
+.footer__image { display: block; width: 100%; max-width: @page-max-width; height: auto; object-fit: contain; margin-top: -@r-footer-overlap; margin-bottom: -@footer-crop; }
+// Integration correction: preserve four columns above the approved breakpoint.
+.features__list { flex-wrap: nowrap; }
+.features__item { flex-shrink: 1; }
